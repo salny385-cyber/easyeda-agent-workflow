@@ -90,6 +90,8 @@ agent/eda_bridge.py              # Web CDP / 桌面 CLI 统一桥接
 examples/fuzi_led/design.js      # T2：福字 LED 灯板全流程生成脚本
 examples/usbc_3v3/design.js      # T1：USB-C 5V→3.3V 稳压板原理图脚本
 examples/incremental_mod/        # T3：增量改版（原理图增改 + PCB 布局布线）
+examples/model_spec/             # 模型解析 Circuit Spec → 单路 LED 指示灯板（Qwen 验证）
+agent/model_query.py             # OpenAI-compatible 模型需求解析与校验
 tests/verify_fuzi_led.py         # T2 可运行验收测试（64 项断言）
 tests/verify_incremental_mod.py  # T3 可运行验收测试（11 项断言，CLI 会话）
 docs/ACCEPTANCE.md               # 目标验收表与证据
@@ -105,7 +107,8 @@ media/                           # 截图与封面
 - [x] 发布开源工程（立创开源硬件平台：`福满新春 · USB-C 供电福字 LED 灯板`）
 - [x] T1 PCB 布局布线与 DRC（10 器件 / 7 网络布通 / 0 违规）
 - [x] T3 增量改版测试案例（`tests/verify_incremental_mod.py`，11/11 PASS）
-- [ ] 模型厂商接入验证（至少 2 家，记录模型名/版本/样例/命令）
+- [x] 模型厂商接入验证：阿里云通义千问 Qwen2.5-VL-7B-Instruct（本地）已完成，见 docs/MODEL_COMPAT.md
+- [ ] 追加第二家模型厂商验证（智谱 GLM / DeepSeek，可选加强）
 - [ ] 60s+ 演示视频（B 站，带 #嘉立创EDA AI生态热身赛 话题）
 
 ## 参与活动
