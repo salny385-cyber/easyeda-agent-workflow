@@ -34,9 +34,9 @@ flowchart LR
 
 | # | 案例 | 验证内容 | 当前结果 |
 | --- | --- | --- | --- |
-| T1 | USB Type-C 5V → 3.3V 稳压指示板（`examples/usbc_3v3/design.js`） | 桌面端 CLI 建原理图、AMS1117 + 电容 + LED 指示 | 已跑通，网表/DRC 通过 |
+| T1 | USB Type-C 5V → 3.3V 稳压指示板（`examples/usbc_3v3/design.js` + `examples/incremental_mod/layout_pcb.js`） | 桌面端 CLI 建原理图、AMS1117 + 电容 + 双 LED 指示、PCB 布局布线 | 10 器件 / 7 网络全部布通，PCB DRC 0 |
 | T2 | 福满新春 · USB-C 福字 LED 灯板（`examples/fuzi_led/design.js`） | Web 端全流程：原理图 → PCB → 丝印 → 自动布线 → DRC | **64/64 断言 PASS，16/16 网络布通，0 DRC 违规** |
-| T3 | 增量改版案例 | 在已有工程上做局部增改并重新验收 | 进行中 |
+| T3 | 增量改版：新增第二路 3.3V 指示 LED2 + R4（`examples/incremental_mod/apply_sch.js`） | 在已有工程上局部增改、保留既有网络、重新布局布线与 DRC | **11/11 断言 PASS，7/7 网络布通，PCB DRC 0** |
 
 ### T2 结果证据
 
@@ -89,7 +89,9 @@ run invoke --session <SESSION_ID> --code-file examples/usbc_3v3/design.js --time
 agent/eda_bridge.py              # Web CDP / 桌面 CLI 统一桥接
 examples/fuzi_led/design.js      # T2：福字 LED 灯板全流程生成脚本
 examples/usbc_3v3/design.js      # T1：USB-C 5V→3.3V 稳压板原理图脚本
-tests/verify_fuzi_led.py         # 可运行验收测试（64 项断言）
+examples/incremental_mod/        # T3：增量改版（原理图增改 + PCB 布局布线）
+tests/verify_fuzi_led.py         # T2 可运行验收测试（64 项断言）
+tests/verify_incremental_mod.py  # T3 可运行验收测试（11 项断言，CLI 会话）
 docs/ACCEPTANCE.md               # 目标验收表与证据
 docs/MODEL_COMPAT.md             # 模型厂商兼容性验证记录
 SKILL.md                         # 给 AI Agent 的 EDA 操作技能说明
@@ -101,7 +103,8 @@ media/                           # 截图与封面
 - [x] T2 福字 LED 灯板全流程自动化（原理图/PCB/丝印/自动布线/DRC）
 - [x] T2 可运行验收测试 64/64 PASS
 - [x] 发布开源工程（立创开源硬件平台：`福满新春 · USB-C 供电福字 LED 灯板`）
-- [ ] T3 增量改版测试案例
+- [x] T1 PCB 布局布线与 DRC（10 器件 / 7 网络布通 / 0 违规）
+- [x] T3 增量改版测试案例（`tests/verify_incremental_mod.py`，11/11 PASS）
 - [ ] 模型厂商接入验证（至少 2 家，记录模型名/版本/样例/命令）
 - [ ] 60s+ 演示视频（B 站，带 #嘉立创EDA AI生态热身赛 话题）
 
