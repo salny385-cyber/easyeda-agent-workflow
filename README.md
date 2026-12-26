@@ -4,6 +4,10 @@
 
 ![福满新春 · USB-C 福字 LED 灯板 PCB](media/fuzi_led_pcb.jpg)
 
+## 演示视频
+
+B 站（1 分 10 秒）：https://www.bilibili.com/video/BV1n6Sjz9E3a/ （话题：嘉立创EDA AI生态热身赛）
+
 ## 项目解决什么问题
 
 用 AI 做硬件原型，常见做法只停留在“生成说明/代码/网表文本”，很难证明结果真的能放进 EDA、真的电气连通、真的能通过 DRC。
@@ -109,7 +113,7 @@ media/                           # 截图与封面
 - [x] T3 增量改版测试案例（`tests/verify_incremental_mod.py`，11/11 PASS）
 - [x] 模型厂商接入验证：阿里云通义千问 Qwen2.5-VL-7B-Instruct（本地）已完成，见 docs/MODEL_COMPAT.md
 - [ ] 追加第二家模型厂商验证（智谱 GLM / DeepSeek，可选加强）
-- [ ] 60s+ 演示视频（B 站，带 #嘉立创EDA AI生态热身赛 话题）
+- [x] 60s+ 演示视频（B 站 1:10，带 #嘉立创EDA AI生态热身赛 话题）：https://www.bilibili.com/video/BV1n6Sjz9E3a/
 
 ## 参与活动
 
