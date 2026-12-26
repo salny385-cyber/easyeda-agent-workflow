@@ -1,0 +1,10 @@
+{
+  "project_name": "USB Type-C 5V 单路 LED 指示灯板",
+  "connector": "TYPE-C-31-M-12",
+  "supply_voltage": "5V",
+  "led_count": 1,
+  "led_color": "white",
+  "led_package": "0603",
+  "cc_pulldown": "5.1k",
+  "led_resistor": "1k"
+}
