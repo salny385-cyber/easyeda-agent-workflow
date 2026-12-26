@@ -12,7 +12,7 @@
 | 连续 Commit 记录 | 🔄 | 按功能分批提交，持续更新 |
 | ≥3 个可运行测试案例 | ✅ | T1、T2、T3 均已跑通 |
 | 验收报告（网表/DRC/布线） | ✅ T1/T2/T3 | 见下；T2 `verify_fuzi_led.py` 64 PASS / 0 FAIL；T3 `verify_incremental_mod.py` 11 PASS / 0 FAIL |
-| 至少 1～2 家模型厂商验证并记录 | ⏳ | `docs/MODEL_COMPAT.md` |
+| 至少 1～2 家模型厂商验证并记录 | ✅ 1 家 | 阿里云通义千问 Qwen2.5-VL-7B-Instruct（本地），见 `docs/MODEL_COMPAT.md`；输出→EDA→DRC 全通过 |
 | ≥60 秒演示视频 + B站话题 | ⏳ | 待录制 |
 | 开源作品发布（oshwhub） | ✅ | 福满新春 · USB-C 供电福字 LED 灯板（MIT，已提交发布） |
 
@@ -73,5 +73,5 @@ python tests/verify_incremental_mod.py --session <lceda-pro SESSION_ID>
 
 ## 待补充
 
-- [ ] 模型兼容性验证（模型名/版本/输入样例/预期/实际/运行命令/结果）
+- [x] 模型兼容性验证（Qwen2.5-VL-7B-Instruct 已通过；GLM/DeepSeek 可选追加）
 - [ ] 演示视频（≥60s，含界面真机操作与验收输出）
