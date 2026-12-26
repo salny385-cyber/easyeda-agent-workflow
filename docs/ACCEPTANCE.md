@@ -10,8 +10,8 @@
 | 中文 README | ✅ | `README.md`、`SKILL.md` |
 | 目标验收表 | ✅ | 本文件 |
 | 连续 Commit 记录 | 🔄 | 按功能分批提交，持续更新 |
-| ≥3 个可运行测试案例 | 🔄 | T1、T2 已跑通；T3 增量改版进行中 |
-| 验收报告（网表/DRC/布线） | ✅ T1/T2 | 见下；`tests/verify_fuzi_led.py` 输出 64 PASS / 0 FAIL |
+| ≥3 个可运行测试案例 | ✅ | T1、T2、T3 均已跑通 |
+| 验收报告（网表/DRC/布线） | ✅ T1/T2/T3 | 见下；T2 `verify_fuzi_led.py` 64 PASS / 0 FAIL；T3 `verify_incremental_mod.py` 11 PASS / 0 FAIL |
 | 至少 1～2 家模型厂商验证并记录 | ⏳ | `docs/MODEL_COMPAT.md` |
 | ≥60 秒演示视频 + B站话题 | ⏳ | 待录制 |
 | 开源作品发布（oshwhub） | ✅ | 福满新春 · USB-C 供电福字 LED 灯板（MIT，已提交发布） |
@@ -50,18 +50,28 @@ python tests/verify_fuzi_led.py --cdp http://127.0.0.1:9224
 
 ## T1 USB-C 5V → 3.3V 稳压指示板
 
-- 脚本：`examples/usbc_3v3/design.js`（桌面端 `lceda-pro invoke` 运行）
-- 内容：TYPE-C-31-M-12 + R1/R2 5.1k CC + AMS1117-3.3 + 输入/输出 10µF + 电源指示 LED + 1k 限流；J1 未用脚 NC；图纸标题由脚本生成。
-- 结果：原理图完成并已生成 PCB1（待补充自动布局布线与验收数字）。
+- 脚本：`examples/usbc_3v3/design.js`（原理图，桌面端 `lceda-pro invoke` 运行）；PCB 布局布线见 `examples/incremental_mod/layout_pcb.js`。
+- 内容：TYPE-C-31-M-12 + R1/R2 5.1k CC + AMS1117-3.3 + 输入/输出 10µF + 两路电源指示 LED（LED1/R3、LED2/R4 1k 限流）；J1 未用脚 NC。
+- PCB：方形板框 100..2700 × 100..1900 mil；10 器件 / 7 网络（GND、VBUS、3V3、CC1、CC2、LED_A、LED_A2）；自动布线 7/7 成功；PCB DRC 0。
 
-## T3 增量改版（进行中）
+## T3 增量改版：新增第二路 3.3V 指示 LED
 
-- 目标：在已有工程上进行局部增量修改（保留已布局器件与走线，修改/新增一个支路），重新导出网表、布线并 DRC。
-- 验收：修改前后网表差异可解释；PCB DRC 0 违规；增量改动不破坏既有网络。
+**验收命令**
+
+```bash
+python tests/verify_incremental_mod.py --session <lceda-pro SESSION_ID>
+# PASS 11 checks, FAIL 0
+```
+
+| 检查项 | 结果 |
+| --- | --- |
+| 增量内容 | 在原 USB-C 3.3V 稳压板原理图上新增 LED2 + R4（1kΩ），导线 `LED_A2` 与网络标签 `GND` / `3V3` |
+| 既有支路保持 | LED1.1(K)=GND、LED1.2(A)=LED_A、R3.1=LED_A、R3.2=3V3 |
+| 新增支路 | LED2.1(K)=GND、LED2.2(A)=LED_A2、R4.1=LED_A2、R4.2=3V3 |
+| 原理图 DRC | 0 error（保留 1 条既有 ATTRMATCHCODE warning） |
+| PCB | 10 器件、7 网络；自动布线 7/7 成功；PCB DRC 0 |
 
 ## 待补充
 
-- [ ] T3 增量改版脚本与结果
 - [ ] 模型兼容性验证（模型名/版本/输入样例/预期/实际/运行命令/结果）
 - [ ] 演示视频（≥60s，含界面真机操作与验收输出）
-- [ ] T1 PCB 自动布局布线与 DRC 数字
